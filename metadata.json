@@ -1,0 +1,6 @@
+{
+  "name": "Kanon Skill OS",
+  "description": "200 tasarımsal, anti-AI-slop ve Awwwards seviyesinde web mühendisliği skili ile interaktif buton sistemini yöneten gerçek backend tabanlı skill kayıt ve aktivasyon platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
