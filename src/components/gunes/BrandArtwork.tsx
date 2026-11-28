@@ -254,6 +254,20 @@ export function ServiceIcon({
         </svg>
       );
     case 'radiator':
+      return (
+        <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
+          <rect x="8" y="5.5" width="20" height="16.5" rx="3" stroke="#F4C030" strokeWidth="2.2" />
+          <circle cx="15" cy="13.5" r="2.7" stroke="#38BDF8" strokeWidth="1.9" />
+          <path d="M21 11.2H24M21 15.2H24" stroke="#FDE047" strokeWidth="1.9" strokeLinecap="round" />
+          <path
+            d="M12.5 22V29.5M18 22V29.5M23.5 22V29.5"
+            stroke="#F4C030"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <path d="M9.5 26.5H26.5" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      );
     case 'underfloor':
     case 'solar':
     case 'bath':

@@ -42,6 +42,7 @@ const ReviewModal = lazy(() =>
 function mapProjectCategoryToServiceId(category: string): string {
   const lower = category.toLocaleLowerCase('tr-TR');
   if (lower.includes('kanal')) return 'kanal-acma';
+  if (lower.includes('kombi')) return 'kombi-tesisati';
   if (lower.includes('gider')) return 'gider-acma';
   if (lower.includes('kaçak') || lower.includes('kacak')) return 'su-kacagi-tespiti';
   if (lower.includes('sulama')) return 'otomatik-sulama';

@@ -37,7 +37,10 @@ test('buildStructuredDataGraph outputs valid Plumber, WebSite, and FAQPage JSON-
   const plumber = nodes.find((n) => n['@type'] === 'Plumber');
   assert.ok(plumber);
   assert.equal(plumber.name, INITIAL_SITE_BOOTSTRAP.company.name);
-  assert.equal(plumber.telephone, INITIAL_SITE_BOOTSTRAP.company.phoneHref.replace(/^tel:/, ''));
+  assert.equal(INITIAL_SITE_BOOTSTRAP.company.phoneDisplay, '0507 642 02 17');
+  assert.equal(INITIAL_SITE_BOOTSTRAP.company.phoneHref, 'tel:+905076420217');
+  assert.equal(INITIAL_SITE_BOOTSTRAP.company.whatsappNumber, '905076420217');
+  assert.equal(plumber.telephone, '+905076420217');
 
   const faq = nodes.find((n) => n['@type'] === 'FAQPage');
   assert.ok(faq);
@@ -45,4 +48,17 @@ test('buildStructuredDataGraph outputs valid Plumber, WebSite, and FAQPage JSON-
     (faq.mainEntity as unknown[]).length,
     INITIAL_SITE_BOOTSTRAP.faqs.length
   );
+});
+
+test('service catalog covers canal camera, combi plumbing, and irrigation with responsive images', () => {
+  const ids = INITIAL_SITE_BOOTSTRAP.services.map((s) => s.id);
+  assert.ok(ids.includes('kanal-acma'));
+  assert.ok(ids.includes('kombi-tesisati'));
+  assert.ok(ids.includes('otomatik-sulama'));
+  assert.equal(new Set(ids).size, ids.length);
+  for (const service of INITIAL_SITE_BOOTSTRAP.services) {
+    assert.ok(service.thumbnailUrl && service.thumbnailUrl.endsWith('.webp'));
+    assert.ok(service.mobileImageUrl && service.mobileImageUrl.endsWith('.webp'));
+    assert.ok(service.imageUrl && service.imageUrl.endsWith('.webp'));
+  }
 });

@@ -345,6 +345,11 @@ export const MasterHeroAndServices: React.FC<MasterHeroAndServicesProps> = React
   const [activeServiceId, setActiveServiceId] = useState<string>(
     data.services[0]?.id ?? 'kanal-acma'
   );
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const markImageFailed = (key: string) => {
+    setFailedImages((prev) => (prev[key] ? prev : { ...prev, [key]: true }));
+  };
 
   const activeService =
     data.services.find((item) => item.id === activeServiceId) ?? data.services[0];
@@ -437,8 +442,9 @@ export const MasterHeroAndServices: React.FC<MasterHeroAndServicesProps> = React
               transition={{ duration: 0.5, delay: 0.18, ease: EASE_ARCHITECTURAL }}
               className="mt-2 lg:mt-4 max-w-[460px] text-[11.5px] sm:text-[13.5px] leading-[1.52] sm:leading-[1.65] text-[#DFE6F0]"
             >
-              Kanal ve gider açma, su tesisatı, kırmadan su kaçağı tespiti ve otomatik sulama
-              sistemlerinde temiz işçilik, uygun fiyat ve 7/24 hızlı çözüm.
+              Kanal görüntüleme ve tıkanıklık açma, sıhhi tesisat ve kombi tesisatı, kırmadan su
+              kaçağı tespiti ve otomatik sulama sistemlerinde temiz işçilik, uygun fiyat ve 7/24
+              hızlı çözüm.
             </motion.p>
 
             {/* Sleek Single-Row Action Bar on Mobile & Desktop (Keşif + WhatsApp + Hizmetler) */}
@@ -571,7 +577,7 @@ export const MasterHeroAndServices: React.FC<MasterHeroAndServicesProps> = React
                 01 · HİZMET ALANLARIMIZ
               </p>
               <h2 className="balance mt-1 font-display text-[18px] sm:text-[24px] lg:text-[30px] font-bold leading-[1.12] tracking-[-0.02em] text-[#F8FAFC]">
-                Sıhhi Tesisat, Kanal Açma &amp; Otomatik Sulama
+                Kanal Görüntüleme, Kombi Tesisatı &amp; Otomatik Sulama
               </h2>
             </div>
             <p className="max-w-[330px] text-[11px] lg:text-[13px] leading-[1.5] text-[#D8E1EC] lg:text-right">
@@ -581,11 +587,13 @@ export const MasterHeroAndServices: React.FC<MasterHeroAndServicesProps> = React
           <BrassLineDraw className="h-[1px] w-full bg-gradient-to-r from-[#38BDF8]/40 via-[#F4C030]/60 to-white/15" />
 
           <div className="mt-4 lg:mt-7 grid grid-cols-1 lg:grid-cols-12 items-stretch gap-3 lg:gap-7">
-            {/* Mobile: 3×2 ultra-compact horizontal micro-tiles; Desktop: 6 crisp horizontal rows */}
+            {/* Mobile: 3×2 compact photo-thumb tiles; Desktop: 6 crisp horizontal rows with miniature thumbnails */}
             <StaggerGroup className="lg:col-span-6 grid grid-cols-3 lg:grid-cols-1 gap-1.5 sm:gap-2">
               {data.services.map((service, index) => {
                 const isSelected = service.id === activeService?.id;
                 const ordinal = String(index + 1).padStart(2, '0');
+                const thumbSrc = service.thumbnailUrl || service.mobileImageUrl;
+                const thumbFailed = Boolean(failedImages[`thumb-${service.id}`]);
                 return (
                   <StaggerItem key={service.id} className="h-full lg:h-auto">
                     <motion.button
@@ -593,28 +601,51 @@ export const MasterHeroAndServices: React.FC<MasterHeroAndServicesProps> = React
                       whileTap={{ scale: 0.97 }}
                       onClick={() => setActiveServiceId(service.id)}
                       aria-pressed={isSelected}
-                      className={`group relative flex h-full lg:h-auto w-full flex-col lg:flex-row items-center lg:justify-between gap-1 lg:gap-3.5 rounded-lg lg:rounded-xl px-2 py-2.5 lg:px-4 lg:py-3 text-center lg:text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C030] ${
+                      className={`group relative flex h-full lg:h-auto w-full flex-col lg:flex-row items-center lg:justify-between gap-1.5 lg:gap-3.5 rounded-lg lg:rounded-xl px-2 py-2 lg:px-3.5 lg:py-2.5 text-center lg:text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4C030] ${
                         isSelected
                           ? 'liquid-glass-services-tile-active text-white'
                           : 'liquid-glass-services-tile text-[#E2E8F0] hover:text-white'
                       }`}
                     >
-                      <div className="flex flex-col lg:flex-row items-center gap-1 lg:gap-3 min-w-0 w-full lg:w-auto">
+                      <div className="flex flex-col lg:flex-row items-center gap-1.5 lg:gap-3 min-w-0 w-full lg:w-auto">
                         <span
-                          className={`hidden lg:inline font-mono text-[10.5px] tabular-nums ${
+                          className={`hidden lg:inline font-mono text-[10.5px] tabular-nums shrink-0 ${
                             isSelected ? 'text-[#F4C030] font-bold' : 'text-[#94A3B8]'
                           }`}
                         >
                           {ordinal}
                         </span>
                         <div
-                          className={`flex h-6 w-6 lg:h-8 lg:w-8 shrink-0 items-center justify-center rounded-md lg:rounded-lg border transition-transform duration-200 group-hover:scale-110 ${
+                          className={`relative h-10 w-full sm:h-11 lg:h-11 lg:w-14 shrink-0 overflow-hidden rounded-md lg:rounded-lg border transition-transform duration-200 group-hover:scale-[1.03] ${
                             isSelected
-                              ? 'border-[#F4C030]/75 bg-[#F4C030]/18'
-                              : 'border-[#7DD3FC]/30 bg-white/[0.06]'
+                              ? 'border-[#F4C030]/80 bg-[#0B1220]'
+                              : 'border-[#7DD3FC]/30 bg-[#0B1220]'
                           }`}
                         >
-                          <ServiceIcon iconKey={service.iconKey} className="h-3.5 w-3.5 lg:h-4.5 lg:w-4.5" />
+                          {thumbSrc && !thumbFailed ? (
+                            <>
+                              <img
+                                src={thumbSrc}
+                                alt={service.imageAlt || service.title}
+                                loading="eager"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                onError={() => markImageFailed(`thumb-${service.id}`)}
+                                className="h-full w-full object-cover object-center"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05080D]/55 via-transparent to-transparent"
+                              />
+                            </>
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0F1B2E] to-[#08101C]">
+                              <ServiceIcon
+                                iconKey={service.iconKey}
+                                className="h-4 w-4 lg:h-5 lg:w-5"
+                              />
+                            </div>
+                          )}
                         </div>
                         <div className="min-w-0 w-full">
                           <h3 className="font-display text-[10.5px] sm:text-[12px] lg:text-[14.5px] font-bold leading-tight text-white truncate">
@@ -641,10 +672,10 @@ export const MasterHeroAndServices: React.FC<MasterHeroAndServicesProps> = React
               })}
             </StaggerGroup>
 
-            {/* Active Service Bespoke Deep Sapphire-Crystal Liquid Glass Dossier */}
+            {/* Active Service Bespoke Deep Sapphire-Crystal Liquid Glass Dossier with Visual Preview */}
             {activeService && (
               <ScrollReveal delay={0.04} className="lg:col-span-6 flex">
-                <div className="liquid-glass-services-panel flex w-full flex-col justify-between rounded-xl lg:rounded-2xl p-4 sm:p-5 lg:p-6">
+                <div className="liquid-glass-services-panel flex w-full flex-col justify-between rounded-xl lg:rounded-2xl p-4 sm:p-5 lg:p-5.5">
                   <WaterDropletSheen variant="corner" />
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -656,34 +687,72 @@ export const MasterHeroAndServices: React.FC<MasterHeroAndServicesProps> = React
                       className="flex flex-1 flex-col justify-between"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5 text-[9.5px] lg:text-[11px] text-[#E2E8F0]">
-                          <span className="font-mono font-bold tracking-[0.1em] text-[#7DD3FC]">
-                            {activeService.subtitle.toLocaleUpperCase('tr-TR')}
-                          </span>
-                          <span className="tabular-nums text-[#FDE068] font-bold">
-                            {activeService.estimatedResponse}
-                          </span>
+                        {/* Service Visual Preview Banner */}
+                        <div className="relative h-[132px] sm:h-[164px] lg:h-[184px] w-full overflow-hidden rounded-lg lg:rounded-xl border border-white/14 bg-[#070C14]">
+                          {activeService.mobileImageUrl &&
+                          !failedImages[`hero-${activeService.id}`] ? (
+                            <img
+                              src={activeService.mobileImageUrl}
+                              srcSet={
+                                activeService.imageUrl
+                                  ? `${activeService.mobileImageUrl} 560w, ${activeService.imageUrl} 960w`
+                                  : undefined
+                              }
+                              sizes="(max-width: 1024px) 100vw, 540px"
+                              alt={activeService.imageAlt || activeService.title}
+                              loading="eager"
+                              decoding="async"
+                              referrerPolicy="no-referrer"
+                              onError={() => markImageFailed(`hero-${activeService.id}`)}
+                              className="h-full w-full object-cover object-center"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#0F1B2E] via-[#0A1322] to-[#05080D]">
+                              <ServiceIcon
+                                iconKey={activeService.iconKey}
+                                className="h-10 w-10"
+                              />
+                              <span className="font-display text-[13px] font-semibold text-[#E2E8F0]">
+                                {activeService.title}
+                              </span>
+                            </div>
+                          )}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05080D]/92 via-[#05080D]/30 to-transparent"
+                          />
+                          <div className="absolute inset-x-3 bottom-2.5 flex items-center justify-between gap-2 text-[9.5px] lg:text-[11px]">
+                            <span className="font-mono font-bold tracking-[0.08em] text-[#BAE6FD] truncate">
+                              {activeService.subtitle}
+                            </span>
+                            <span className="tabular-nums text-[#FDE068] font-bold shrink-0">
+                              {activeService.estimatedResponse}
+                            </span>
+                          </div>
                         </div>
 
-                        <div className="mt-3 lg:mt-4 flex items-center gap-2.5 lg:gap-3.5">
-                          <div className="flex h-8 w-8 lg:h-10 lg:w-10 shrink-0 items-center justify-center rounded-lg lg:rounded-xl border border-[#F4C030]/60 bg-[#F4C030]/16">
-                            <ServiceIcon iconKey={activeService.iconKey} className="h-4 w-4 lg:h-5 lg:w-5" />
+                        <div className="mt-3 lg:mt-3.5 flex items-center gap-2.5 lg:gap-3">
+                          <div className="flex h-8 w-8 lg:h-9.5 lg:w-9.5 shrink-0 items-center justify-center rounded-lg lg:rounded-xl border border-[#F4C030]/60 bg-[#F4C030]/16">
+                            <ServiceIcon
+                              iconKey={activeService.iconKey}
+                              className="h-4 w-4 lg:h-5 lg:w-5"
+                            />
                           </div>
                           <div className="min-w-0">
-                            <h3 className="font-display text-[15px] sm:text-[17.5px] lg:text-[20px] font-bold leading-tight text-white">
+                            <h3 className="font-display text-[15px] sm:text-[17.5px] lg:text-[19.5px] font-bold leading-tight text-white">
                               {activeService.title}
                             </h3>
-                            <p className="text-[11px] lg:text-[12.5px] font-medium text-[#BAE6FD]">
+                            <p className="text-[11px] lg:text-[12px] font-medium text-[#BAE6FD]">
                               {activeService.warranty}
                             </p>
                           </div>
                         </div>
 
-                        <p className="mt-2.5 lg:mt-3.5 text-[12px] lg:text-[13.5px] leading-[1.6] lg:leading-[1.68] text-[#F1F5F9]">
+                        <p className="mt-2.5 lg:mt-3 text-[12px] lg:text-[13px] leading-[1.58] lg:leading-[1.64] text-[#F1F5F9]">
                           {activeService.summary}
                         </p>
 
-                        <ul className="mt-3 lg:mt-4 grid grid-cols-1 gap-1.5 border-t border-white/14 pt-3 lg:pt-3.5">
+                        <ul className="mt-2.5 lg:mt-3.5 grid grid-cols-1 gap-1.5 border-t border-white/14 pt-2.5 lg:pt-3">
                           {activeService.highlights.map((item, idx) => (
                             <li
                               key={item}

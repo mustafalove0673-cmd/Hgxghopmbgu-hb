@@ -20,6 +20,10 @@ export interface ServiceItem {
   highlights: string[];
   estimatedResponse: string;
   warranty: string;
+  imageUrl?: string;
+  mobileImageUrl?: string;
+  thumbnailUrl?: string;
+  imageAlt?: string;
 }
 
 export interface ProjectItem {

@@ -1,9 +1,9 @@
 import type { SiteBootstrapPayload } from '../shared/siteTypes';
 
 export const SEO_DEFAULTS = {
-  title: 'Güneş Sıhhi Tesisat | Ankara Kanal Açma & Su Kaçağı Tespiti',
+  title: 'Güneş Sıhhi Tesisat | Ankara Kanal Açma, Kombi & Sulama',
   description:
-    'Ankara genelinde kırmadan su kaçağı tespiti, robotlu kanal ve gider açma, sıhhi tesisat ve otomatik sulama. Temiz işçilik, uygun fiyat, 7/24 hızlı servis.',
+    'Ankara genelinde kanal görüntüleme ve tıkanıklık açma, sıhhi tesisat ve kombi tesisatı, su kaçağı tespiti ve otomatik sulama. Temiz işçilik, 7/24 hızlı servis.',
   ogImagePath: '/src/assets/images/opt/sun_water_hero-lg.webp',
   locale: 'tr_TR',
 } as const;

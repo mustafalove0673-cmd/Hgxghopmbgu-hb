@@ -107,7 +107,7 @@ export const GunesReplicaPage: React.FC<GunesReplicaPageProps> = ({
           />
         </main>
 
-        <FloatingContactDock company={siteData.company} onOpenQuote={onOpenQuote} />
+        <FloatingContactDock company={siteData.company} />
       </div>
     </MotionConfig>
   );

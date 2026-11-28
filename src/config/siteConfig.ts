@@ -15,9 +15,9 @@ import type { SiteBootstrapPayload } from '../shared/siteTypes.ts';
  */
 export const COMPANY_CONFIG: SiteBootstrapPayload['company'] = {
   name: 'Güneş Sıhhi Tesisat',
-  phoneDisplay: '0532 123 45 67',
-  phoneHref: 'tel:+905321234567',
-  whatsappNumber: '905321234567',
+  phoneDisplay: '0507 642 02 17',
+  phoneHref: 'tel:+905076420217',
+  whatsappNumber: '905076420217',
   email: 'info@gunestesisat.com',
   location: 'Ankara Geneli / Türkiye',
   addressDetail: 'Ankara Geneli 7/24 Mobil Sıhhi Tesisat & Kanal Açma Servisi',

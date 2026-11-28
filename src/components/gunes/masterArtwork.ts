@@ -29,6 +29,10 @@ export const MASTER_BACKDROPS = {
 
 export const PROJECT_WARM_IMAGES = {
   sm: [
+    '/src/assets/images/opt/svc_kanal_goruntuleme-sm.webp',
+    '/src/assets/images/opt/svc_kombi_tesisat-sm.webp',
+    '/src/assets/images/opt/svc_otomatik_sulama-sm.webp',
+    '/src/assets/images/opt/svc_kacak_tespit-sm.webp',
     '/src/assets/images/opt/proj_kanal_acma-sm.webp',
     '/src/assets/images/opt/proj_gider_acma-sm.webp',
     '/src/assets/images/opt/proj_kacak_tespit-sm.webp',
@@ -36,6 +40,10 @@ export const PROJECT_WARM_IMAGES = {
     '/src/assets/images/opt/proj_su_tesisati_hat-sm.webp',
   ],
   lg: [
+    '/src/assets/images/opt/svc_kanal_goruntuleme-lg.webp',
+    '/src/assets/images/opt/svc_kombi_tesisat-lg.webp',
+    '/src/assets/images/opt/svc_otomatik_sulama-lg.webp',
+    '/src/assets/images/opt/svc_kacak_tespit-lg.webp',
     '/src/assets/images/opt/proj_kanal_acma-lg.webp',
     '/src/assets/images/opt/proj_gider_acma-lg.webp',
     '/src/assets/images/opt/proj_kacak_tespit-lg.webp',

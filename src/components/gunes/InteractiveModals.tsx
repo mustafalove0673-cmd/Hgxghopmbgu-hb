@@ -226,7 +226,7 @@ export function QuoteModal({
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="0532 123 45 67"
+                placeholder="0507 642 02 17"
                 className="w-full rounded-lg bg-[#12151E] border border-white/15 px-3.5 py-2.5 text-[14px] text-white placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#F8C317]/60"
               />
               {fieldErrors.phone && (
@@ -374,6 +374,21 @@ export function ServiceDetailModal({
       onClose={onClose}
     >
       <div className="space-y-4">
+        {service.mobileImageUrl && (
+          <div className="relative h-40 sm:h-48 w-full overflow-hidden rounded-xl border border-white/12 bg-[#0A0E17]">
+            <img
+              src={service.imageUrl || service.mobileImageUrl}
+              alt={service.imageAlt || service.title}
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0E17]/80 via-transparent to-transparent"
+            />
+          </div>
+        )}
+
         <div className="flex items-center gap-4 p-4 rounded-xl bg-[#10131C] border border-[#F8C317]/25">
           <ServiceIcon iconKey={service.iconKey} className="w-11 h-11 shrink-0" />
           <p className="text-[13.5px] leading-relaxed text-[#E2E8F0]">{service.summary}</p>

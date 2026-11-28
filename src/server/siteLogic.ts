@@ -50,7 +50,7 @@ export function validateInquiryInput(raw: Partial<InquiryInput>): ValidationResu
 
   const phoneCheck = normalizeTurkishPhone(raw.phone);
   if (!phoneCheck.valid) {
-    fieldErrors.phone = 'Geçerli bir Türkiye telefon numarası girin (ör. 0532 123 45 67).';
+    fieldErrors.phone = 'Geçerli bir Türkiye telefon numarası girin (ör. 0507 642 02 17).';
   }
 
   const message = sanitizeText(raw.message, 1200);
@@ -88,7 +88,7 @@ export function validateQuoteInput(
 
   const phoneCheck = normalizeTurkishPhone(raw.phone);
   if (!phoneCheck.valid) {
-    fieldErrors.phone = 'Geçerli bir telefon numarası girin (ör. 0532 123 45 67).';
+    fieldErrors.phone = 'Geçerli bir telefon numarası girin (ör. 0507 642 02 17).';
   }
 
   const district = sanitizeText(raw.district, 60);

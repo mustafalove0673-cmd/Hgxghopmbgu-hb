@@ -10,7 +10,7 @@ import {
 } from './MotionPrimitives';
 
 export function buildWhatsAppHref(whatsappNumber: string, text: string): string {
-  const digits = whatsappNumber.replace(/\D/g, '') || '905321234567';
+  const digits = whatsappNumber.replace(/\D/g, '') || '905076420217';
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
@@ -94,17 +94,13 @@ ContactQuickBar.displayName = 'ContactQuickBar';
 
 interface FloatingContactDockProps {
   company: SiteBootstrapPayload['company'];
-  onOpenQuote: (serviceId?: string) => void;
 }
 
 /**
  * Custom Pistachio-Green (Fıstık Yeşili) Liquid Glass floating contact dock
- * with ultra-high readability across Hemen Ara, WhatsApp, and Teklif buttons.
+ * with ultra-high readability across Hemen Ara and WhatsApp buttons.
  */
-export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({
-  company,
-  onOpenQuote,
-}) => {
+export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({ company }) => {
   const waHref = buildWhatsAppHref(
     company.whatsappNumber,
     'Merhaba, Güneş Sıhhi Tesisat web sitenizden yazıyorum. Hızlı bilgi ve servis desteği alabilir miyim?'
@@ -125,7 +121,7 @@ export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.95 }}
           href={company.phoneHref}
-          className="pistachio-btn-call inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] sm:text-[12px] font-extrabold whitespace-nowrap tabular-nums"
+          className="pistachio-btn-call inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-4 py-1.5 text-[11.5px] sm:text-[12px] font-extrabold whitespace-nowrap tabular-nums"
         >
           <LiveBeacon colorClass="bg-[#1A2E05]" />
           <Phone className="h-3.5 w-3.5 stroke-[2.6]" aria-hidden="true" />
@@ -138,22 +134,11 @@ export const FloatingContactDock: React.FC<FloatingContactDockProps> = ({
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="pistachio-btn-wa inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] sm:text-[12px] font-bold whitespace-nowrap"
+          className="pistachio-btn-wa inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-4 py-1.5 text-[11.5px] sm:text-[12px] font-bold whitespace-nowrap"
         >
           <MessageCircle className="h-3.5 w-3.5 stroke-[2.3]" aria-hidden="true" />
           <span>WhatsApp</span>
         </motion.a>
-
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.04 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => onOpenQuote()}
-          className="pistachio-btn-quote inline-flex min-h-[36px] items-center gap-1 rounded-full px-3.5 py-1.5 text-[11.5px] sm:text-[12px] font-bold whitespace-nowrap cursor-pointer"
-        >
-          <span>Teklif</span>
-          <ArrowRight className="h-3.5 w-3.5 stroke-[2.4]" aria-hidden="true" />
-        </motion.button>
       </div>
     </motion.div>
   );

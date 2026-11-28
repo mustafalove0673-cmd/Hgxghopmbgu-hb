@@ -59,8 +59,8 @@ const DIAGNOSTIC_MODES = [
     heading: 'Fiber Optik Kamera ile Canlı Gider Analizi',
     description:
       'İnatçı lavabo, klozet ve ana kanal tıkanıklıklarında 30 m HD fiber kamera ile boru içi canlı izlenir ve robotla kırmadan açılır.',
-    specs: ['30 m Fiber Kablo', 'HD Eğim Analizi', 'Robotlu Açma'],
-    serviceId: 'kamerali-goruntuleme',
+    specs: ['50 m Fiber Kablo', 'HD Eğim Analizi', 'Robotlu Açma'],
+    serviceId: 'kanal-acma',
   },
 ] as const;
 
@@ -100,9 +100,10 @@ const WHY_PILLARS = [
 const PROJECT_FILTERS = [
   'Tümü',
   'Kanal Açma',
-  'Gider Açma',
-  'Su Kaçağı',
+  'Kombi Tesisatı',
   'Otomatik Sulama',
+  'Su Kaçağı',
+  'Gider Açma',
   'Su Tesisatı',
 ] as const;
 
